@@ -12,7 +12,7 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("Yadino")
+        var connectionString = configuration.GetConnectionString("Database")
                                ?? throw new InvalidOperationException("Connection string 'Database' is not configured.");
 
         services.AddDbContext<YadinoDbContext>(options =>
