@@ -4,13 +4,8 @@ using Yadino.Domain.Entities.Notes;
 
 namespace Yadino.Infrastructure.Persistence;
 
-public sealed class YadinoDbContext : DbContext, IYadinoDbContext
+public sealed class YadinoDbContext(DbContextOptions<YadinoDbContext> options) : DbContext(options), IYadinoDbContext
 {
-    public YadinoDbContext(DbContextOptions<YadinoDbContext> options)
-        : base(options)
-    {
-    }
-
     public DbSet<Note> Notes => Set<Note>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
