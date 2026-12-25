@@ -1,9 +1,12 @@
-﻿namespace Yadino.Api.Features.Notes.CreateNote;
+﻿using Yadino.Api.Features.Notes.GetNoteById;
+
+namespace Yadino.Api.Features.Notes.CreateNote;
 
 using FastEndpoints;
 using Yadino.Application.Features.Notes.CreateNote;
 
-public sealed class CreateNoteEndpoint(Application.Common.Abstractions.ICommandHandler<CreateNoteCommand, CreateNoteResult> handler)
+public sealed class CreateNoteEndpoint(
+    Application.Common.Abstractions.ICommandHandler<CreateNoteCommand, CreateNoteResult> handler)
     : Endpoint<CreateNoteRequest, CreateNoteResponse>
 {
     public override void Configure()
@@ -30,6 +33,10 @@ public sealed class CreateNoteEndpoint(Application.Common.Abstractions.ICommandH
             result.CreatedAtUtc,
             result.UpdatedAtUtc);
 
-        await Send.ResponseAsync(response, StatusCodes.Status201Created, ct);
+        await Send.CreatedAtAsync<GetNoteByIdEndpoint>(
+            routeValues: new { id = result.Id },
+            responseBody: response,
+            cancellation: ct
+        );
     }
 }

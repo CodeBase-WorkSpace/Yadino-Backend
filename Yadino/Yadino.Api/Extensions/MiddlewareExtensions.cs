@@ -17,6 +17,10 @@ public static class MiddlewareExtensions
         app.UseFastEndpoints(config =>
         {
             config.Endpoints.RoutePrefix = "api";
+            config.Versioning.Prefix = "v";
+            config.Versioning.DefaultVersion = 1;
+            config.Versioning.PrependToRoute = true;
+            
             config.Errors.UseProblemDetails(x =>
             {
                 x.AllowDuplicateErrors = false;

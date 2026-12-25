@@ -27,6 +27,7 @@ public static class PresentationExtensions
             .AddFastEndpoints()
             .SwaggerDocument(options =>
             {
+                options.MaxEndpointVersion = 1;
                 options.DocumentSettings = settings =>
                 {
                     settings.Title = "Yadino API";
